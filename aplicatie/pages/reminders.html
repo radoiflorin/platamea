@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ro" data-theme="corporate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reminder App | Reminders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/app.css" rel="stylesheet">
+  <link href="../assets/css/themes/theme-corporate.css" rel="stylesheet">
+  <link href="../assets/css/themes/theme-dark.css" rel="stylesheet">
+</head>
+<body data-page="reminders" data-base="../" data-sidebar-title="Reminder-uri Active" data-sidebar-body="Ai 3 reminder-uri cu termen jusqu-a saptamana viitoare." data-sidebar-badge-text="Totul la zi" data-sidebar-badge-class="success" data-sidebar-badge-icon="bi-check-circle" data-topbar-title="Reminder-uri" data-topbar-subtitle="Gestionează plăți, taxe și obligații administrative" data-topbar-search="Cauta reminder" data-topbar-cta="Adauga Reminder" data-topbar-cta-href="reminders-add.html" data-topbar-avatar="RA" data-footer-text="Copyright 2026 Reminder App. Toate drepturile rezervate.">
+  <div class="app-shell">
+    <aside class="sidebar">
+  <div class="sidebar-header">
+    <a class="brand" href="../index.html">
+      <div class="brand-mark"><i class="bi bi-bell"></i></div>
+      <div>
+        <div class="brand-title">Reminder App</div>
+        <div class="brand-subtitle">Gestionare Obligații</div>
+      </div>
+    </a>
+    <button class="btn btn-light btn-icon d-lg-none" data-sidebar-toggle type="button" aria-label="Deschide meniul">
+      <i class="bi bi-list"></i>
+    </button>
+  </div>
+  <div class="sidebar-search">
+    <input class="form-control" type="text" placeholder="Cauta reminder..." aria-label="Cauta reminder">
+  </div>
+  <nav class="sidebar-nav">
+    <a class="nav-link active" data-page="reminders" href="../pages/reminders.html"><i class="bi bi-bell"></i>Reminder-uri</a>
+    <a class="nav-link" data-page="reminders-calendar" href="../pages/reminders-calendar.html"><i class="bi bi-calendar-event"></i>Calendar</a>
+    <a class="nav-link" data-page="reminders-reports" href="../pages/reminders-reports.html"><i class="bi bi-bar-chart"></i>Rapoarte</a>
+    <a class="nav-link" data-page="settings" href="../pages/settings.html"><i class="bi bi-gear"></i>Setari</a>
+    <a class="nav-link" data-page="login" href="../pages/login.html"><i class="bi bi-person"></i>Autentificare</a>
+  </nav>
+  <div class="sidebar-card">
+    <h6 data-sidebar-title>Reminder-uri Active</h6>
+    <p class="mb-2" data-sidebar-body>Ai 3 reminder-uri cu termen până la saptamana viitoare.</p>
+    <div class="badge-soft success" data-sidebar-badge>
+      <i class="bi bi-check-circle" data-sidebar-badge-icon></i>
+      <span data-sidebar-badge-text>Totul la zi</span>
+    </div>
+  </div>
+</aside>
+
+    <div class="app-main">
+      <header class="topbar">
+  <div class="topbar-row">
+    <div class="topbar-title">
+      <h1 data-topbar-title>Reminder-uri</h1>
+      <span data-topbar-subtitle>Gestionează plăți, taxe și obligații administrative</span>
+    </div>
+    <div class="topbar-user">
+      <div class="topbar-menu">
+        <button class="btn btn-light btn-icon" type="button" data-menu-toggle="chat" aria-label="Deschide notificari">
+          <i class="bi bi-bell"></i>
+        </button>
+        <div class="topbar-dropdown" data-menu="chat">
+          <div class="topbar-dropdown-header">
+            <div>
+              <strong>Notificări</strong>
+              <div class="text-muted small">2 noi</div>
+            </div>
+            <a class="btn btn-sm btn-outline-primary" href="#">Vezi tot</a>
+          </div>
+          <div class="topbar-dropdown-body">
+            <div class="topbar-item">
+              <div>
+                <strong>Impozit Auto Expirat</strong>
+                <div class="text-muted small">Scade în 3 zile</div>
+              </div>
+              <span class="badge-soft danger">Urgent</span>
+            </div>
+            <div class="topbar-item">
+              <div>
+                <strong>RCA Autovehicul</strong>
+                <div class="text-muted small">Reînnoire lunară</div>
+              </div>
+              <span class="badge-soft warning">Atenție</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <select class="form-select form-select-sm" id="theme-select" aria-label="Schimba tema">
+        <option value="corporate">Corporate</option>
+        <option value="dark">Dark</option>
+      </select>
+      <a class="btn btn-light btn-sm lang-toggle" data-lang-toggle href="#" aria-label="Schimba in engleza">EN</a>
+      <div class="topbar-menu">
+        <button class="avatar" type="button" data-menu-toggle="user" aria-label="Meniu utilizator" data-topbar-avatar>RA</button>
+        <div class="topbar-dropdown" data-menu="user">
+          <div class="topbar-dropdown-header">
+            <div>
+              <strong>Utilizator</strong>
+              <div class="text-muted small">user@example.com</div>
+            </div>
+          </div>
+          <div class="topbar-dropdown-body">
+            <a class="topbar-link" href="../pages/settings.html"><i class="bi bi-gear"></i>Setari cont</a>
+            <a class="topbar-link" href="#"><i class="bi bi-person-badge"></i>Profilul meu</a>
+          </div>
+          <div class="topbar-dropdown-footer">
+            <a class="btn btn-outline-danger w-100" href="../pages/login.html">Delogare</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <main class="content container-fluid">
+        <div class="page-toolbar">
+  <div class="inline-search">
+    <i class="bi bi-search"></i>
+    <input class="form-control" type="text" data-topbar-search placeholder="Cauta reminder" aria-label="Cauta reminder">
+  </div>
+  <div>
+    <button class="btn btn-outline-secondary btn-sm me-2" type="button" data-bs-toggle="modal" data-bs-target="#filterModal">
+      <i class="bi bi-funnel"></i> Filtrare
+    </button>
+    <a class="btn btn-primary btn-sm" href="reminders-add.html">
+      <i class="bi bi-plus-lg"></i> Adauga Reminder
+    </a>
+  </div>
+</div>
+
+        <!-- Filters -->
+        <div class="row g-3 mb-4">
+          <div class="col-auto">
+            <div class="btn-group btn-group-sm" role="group">
+              <input type="radio" class="btn-check" name="status-filter" id="all-status" checked>
+              <label class="btn btn-outline-secondary" for="all-status">Toate</label>
+
+              <input type="radio" class="btn-check" name="status-filter" id="active-status">
+              <label class="btn btn-outline-secondary" for="active-status">Active</label>
+
+              <input type="radio" class="btn-check" name="status-filter" id="completed-status">
+              <label class="btn btn-outline-secondary" for="completed-status">Completate</label>
+
+              <input type="radio" class="btn-check" name="status-filter" id="overdue-status">
+              <label class="btn btn-outline-secondary" for="overdue-status"><span class="badge-soft danger">Întârziate</span></label>
+            </div>
+          </div>
+          <div class="col-auto">
+            <select class="form-select form-select-sm" id="category-filter" aria-label="Filtrare dupa categorie">
+              <option value="">Toate Categoriile</option>
+              <option value="taxes">Taxe & Impozite</option>
+              <option value="insurance">Asigurări</option>
+              <option value="banking">Banca & Credite</option>
+              <option value="household">Casnic</option>
+              <option value="health">Sănătate</option>
+              <option value="freelance">Freelance</option>
+              <option value="documents">Documente</option>
+              <option value="custom">Personalizat</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Reminders List -->
+        <div id="reminders-container">
+          <!-- Reminder 1 - Urgent -->
+          <div class="app-card mb-3 reminder-card" data-status="active" data-category="insurance">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="flex-grow-1">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <h5 class="mb-0">RCA Autovehicul</h5>
+                  <span class="badge-soft danger" style="font-size: 0.75rem;">Urgent</span>
+                  <span class="badge-soft" style="background: var(--app-primary, #0ea5e9); color: white; font-size: 0.75rem;">Asigurări</span>
+                </div>
+                <p class="text-muted mb-2">Autovehiculul cu Nr. Înmatriculare AB-123-CD necesită reînnoire asigurare RCA</p>
+                <div class="d-flex gap-3 flex-wrap">
+                  <small>
+                    <i class="bi bi-calendar"></i>
+                    <strong>Scade:</strong> 28 februarie 2026
+                  </small>
+                  <small>
+                    <i class="bi bi-repeat"></i>
+                    <strong>Frecvență:</strong> Anual
+                  </small>
+                  <small>
+                    <i class="bi bi-alarm"></i>
+                    <strong>Notificări:</strong> 3 zile înainte
+                  </small>
+                </div>
+              </div>
+              <div class="dropdown">
+                <button class="btn btn-light btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-label="Opțiuni">
+                  <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="reminders-edit.html"><i class="bi bi-pencil"></i> Editează</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="bi bi-check-lg"></i> Marchează Completat</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="bi bi-eye"></i> Vezi Detalii</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash"></i> Șterge</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reminder 2 - Warning -->
+          <div class="app-card mb-3 reminder-card" data-status="active" data-category="taxes">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="flex-grow-1">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <h5 class="mb-0">Declarația Unică - ANAF</h5>
+                  <span class="badge-soft warning" style="font-size: 0.75rem;">Atenție</span>
+                  <span class="badge-soft" style="background: var(--app-secondary, #8b5cf6); color: white; font-size: 0.75rem;">Taxe & Impozite</span>
+                </div>
+                <p class="text-muted mb-2">Depunere declarația unică pentru anul fiscal 2025</p>
+                <div class="d-flex gap-3 flex-wrap">
+                  <small>
+                    <i class="bi bi-calendar"></i>
+                    <strong>Scade:</strong> 31 martie 2026
+                  </small>
+                  <small>
+                    <i class="bi bi-repeat"></i>
+                    <strong>Frecvență:</strong> Anual
+                  </small>
+                  <small>
+                    <i class="bi bi-alarm"></i>
+                    <strong>Notificări:</strong> 7 zile înainte
+                  </small>
+                </div>
+              </div>
+              <div class="dropdown">
+                <button class="btn btn-light btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-label="Opțiuni">
+                  <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="reminders-edit.html"><i class="bi bi-pencil"></i> Editează</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="bi bi-check-lg"></i> Marchează Completat</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="bi bi-eye"></i> Vezi Detalii</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash"></i> Șterge</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reminder 3 - Info -->
+          <div class="app-card mb-3 reminder-card" data-status="active" data-category="household">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="flex-grow-1">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <h5 class="mb-0">Citire Index Electricitate</h5>
+                  <span class="badge-soft success" style="font-size: 0.75rem;">Normal</span>
+                  <span class="badge-soft" style="background: #10b981; color: white; font-size: 0.75rem;">Casnic</span>
+                </div>
+                <p class="text-muted mb-2">Transmitere index contor electricitate spre furnizor</p>
+                <div class="d-flex gap-3 flex-wrap">
+                  <small>
+                    <i class="bi bi-calendar"></i>
+                    <strong>Data:</strong> 1 martie 2026
+                  </small>
+                  <small>
+                    <i class="bi bi-repeat"></i>
+                    <strong>Frecvență:</strong> Lunar
+                  </small>
+                  <small>
+                    <i class="bi bi-alarm"></i>
+                    <strong>Notificări:</strong> Ziua înainte
+                  </small>
+                </div>
+              </div>
+              <div class="dropdown">
+                <button class="btn btn-light btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-label="Opțiuni">
+                  <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="reminders-edit.html"><i class="bi bi-pencil"></i> Editează</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="bi bi-check-lg"></i> Marchează Completat</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="bi bi-eye"></i> Vezi Detalii</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash"></i> Șterge</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reminder 4 - Completed -->
+          <div class="app-card mb-3 reminder-card" data-status="completed" data-category="health" style="opacity: 0.6;">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="flex-grow-1">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <h5 class="mb-0"><s>Programare Dentist</s></h5>
+                  <span class="badge-soft success" style="font-size: 0.75rem;">Completat</span>
+                  <span class="badge-soft" style="background: #f97316; color: white; font-size: 0.75rem;">Sănătate</span>
+                </div>
+                <p class="text-muted mb-2">Control periodic - Dentar Dr. Popescu</p>
+                <div class="d-flex gap-3 flex-wrap">
+                  <small>
+                    <i class="bi bi-calendar"></i>
+                    <strong>Efectuat:</strong> 20 februarie 2026
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty State (hidden by default) -->
+        <div id="empty-state" style="display: none;">
+          <div class="text-center py-5">
+            <div style="font-size: 3rem; margin-bottom: 15px;"><i class="bi bi-inbox"></i></div>
+            <h4>Nu ai reminder-uri</h4>
+            <p class="text-muted mb-3">Adaugă un reminder nou pentru a gestiona obligațiile tale</p>
+            <a href="reminders-add.html" class="btn btn-primary">
+              <i class="bi bi-plus-lg"></i> Adauga Reminder
+            </a>
+          </div>
+        </div>
+      </main>
+
+      <footer class="app-footer" data-footer-text>Copyright 2026 Reminder App. Toate drepturile rezervate.</footer>
+
+    </div>
+  </div>
+  <div class="sidebar-overlay"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    // Filtration functionality
+    document.querySelectorAll('input[name="status-filter"]').forEach(radio => {
+      radio.addEventListener('change', filterReminders);
+    });
+
+    document.getElementById('category-filter').addEventListener('change', filterReminders);
+
+    function filterReminders() {
+      const statusFilter = document.querySelector('input[name="status-filter"]:checked').id.replace('-status', '');
+      const categoryFilter = document.getElementById('category-filter').value;
+
+      let visibleCount = 0;
+      document.querySelectorAll('.reminder-card').forEach(card => {
+        const status = card.dataset.status;
+        const category = card.dataset.category;
+
+        let show = true;
+
+        if (statusFilter !== 'all' && status !== statusFilter) {
+          show = false;
+        }
+
+        if (categoryFilter && category !== categoryFilter) {
+          show = false;
+        }
+
+        if (statusFilter === 'overdue') {
+          // Add logic for overdue items
+          show = false; // placeholder
+        }
+
+        card.style.display = show ? 'block' : 'none';
+        if (show) visibleCount++;
+      });
+
+      document.getElementById('empty-state').style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>

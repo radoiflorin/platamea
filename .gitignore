@@ -1,0 +1,32 @@
+# Laravel
+/vendor
+/node_modules
+/.env
+/.env.*.php
+/.env.*.backup
+/.idea
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+.DS_Store
+.phpunit.result.cache
+storage/logs/*
+storage/debugbar/*
+database/database.sqlite
+
+# IDE
+.vscode
+.editorconfig
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Build artifacts
+/dist
+/build
+public/hot
+
+# Composer
+composer.lock

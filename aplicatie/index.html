@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ro" data-theme="corporate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reminder App - Managementul Plăților și Obligațiilor Administrative</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/app.css" rel="stylesheet">
+  <link href="assets/css/themes/theme-corporate.css" rel="stylesheet">
+  <link href="assets/css/themes/theme-dark.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, var(--app-primary, #0ea5e9) 0%, var(--app-secondary, #8b5cf6) 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--app-primary) !important;
+    }
+    .hero {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+    .hero .lead {
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      margin-bottom: 40px;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+      opacity: 0.95;
+    }
+    .btn-hero {
+      padding: 12px 40px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+    .btn-hero-primary {
+      background: white;
+      color: var(--app-primary);
+    }
+    .btn-hero-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      color: var(--app-primary);
+    }
+    .btn-hero-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+    .btn-hero-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+    .features {
+      background: white;
+      padding: 80px 20px;
+    }
+    .feature-card {
+      text-align: center;
+      padding: 30px;
+      border-radius: 12px;
+      background: var(--app-bg, #f8f9fa);
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    .feature-icon {
+      font-size: 2.5rem;
+      color: var(--app-primary);
+      margin-bottom: 15px;
+    }
+    .feature-card h5 {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--app-text);
+    }
+    .feature-card p {
+      color: var(--app-muted);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+    .categories {
+      background: var(--app-bg, #f8f9fa);
+      padding: 80px 20px;
+    }
+    .category-badge {
+      display: inline-block;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 25px;
+      background: white;
+      color: var(--app-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    .cta-section {
+      background: linear-gradient(135deg, var(--app-primary, #0ea5e9) 0%, var(--app-secondary, #8b5cf6) 100%);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .cta-section h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .footer-simple {
+      background: rgba(0, 0, 0, 0.05);
+      padding: 30px 20px;
+      text-align: center;
+      color: var(--app-muted);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 768px) {
+      .hero {
+        padding: 40px 20px;
+      }
+      .hero h1 {
+        margin-bottom: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light mb-0">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-bell-fill"></i> Reminder App
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#features">Caracteristici</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#categories">Categorii</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/reminders-login.html" class="btn btn-sm btn-primary ms-3">Autentificare</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Nu Uita Niciodată o Plată Importantă</h1>
+      <p class="lead">Managementul intelligent al plăților, taxelor și obligațiilor administrative pentru persoane fizice și juridice</p>
+      <div>
+        <a href="pages/reminders-login.html" class="btn btn-hero btn-hero-primary me-3">Conectare / Înregistrare</a>
+        <button class="btn btn-hero btn-hero-secondary" data-bs-scroll-behavior="smooth" onclick="document.querySelector('#features').scrollIntoView({behavior: 'smooth'});">Află mai Multe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-700" style="font-weight: 700; margin-bottom: 15px;">De Ce Să Alegi Reminder App?</h2>
+        <p class="text-muted" style="font-size: 1.1rem;">Soluție completă pentru managementul tuturor obligațiilor tale</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-calendar-check"></i></div>
+            <h5>Reminder Inteligent</h5>
+            <p>Primești notificări la timp pentru toate obligațiile tale - lunare, săptămânale sau personalizate</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+            <h5>Securitate Garantată</h5>
+            <p>Datele tale sunt protejate cu cea mai bună criptare și sunt gestionate conform GDPR</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-graph-up"></i></div>
+            <h5>Rapoarte Detaliate</h5>
+            <p>Vizualizează historicul plăților și generează rapoarte pentru audit și contabilitate</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-people"></i></div>
+            <h5>Pentru Toți</h5>
+            <p>Perfectă atât pentru persoane fizice, cât și pentru companii și organizații</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-lightning-fill"></i></div>
+            <h5>Rapid și Ușor</h5>
+            <p>Interfață intuitivă care nu necesită training - adaugă un reminder în 30 de secunde</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-gear"></i></div>
+            <h5>Personalizabil</h5>
+            <p>Configurează frecvența, canalul de notificare și categoriile după necesități</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories" id="categories">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 style="font-weight: 700; margin-bottom: 15px;">Ce Poți Urmări?</h2>
+        <p class="text-muted" style="font-size: 1.1rem;">Managementul complet al obligațiilor administrative și financiare</p>
+      </div>
+      <div class="text-center">
+        <div>
+          <span class="category-badge"><i class="bi bi-receipt"></i> Taxe & Impozite</span>
+          <span class="category-badge"><i class="bi bi-building"></i> Banca & Credite</span>
+          <span class="category-badge"><i class="bi bi-house"></i> Casnic</span>
+          <span class="category-badge"><i class="bi bi-heart"></i> Sănătate</span>
+          <span class="category-badge"><i class="bi bi-briefcase"></i> Freelance</span>
+          <span class="category-badge"><i class="bi bi-file-earmark"></i> Documente</span>
+          <span class="category-badge"><i class="bi bi-star"></i> Personalizat</span>
+        </div>
+      </div>
+      <div class="row mt-5 gy-4">
+        <div class="col-md-6">
+          <h5 style="font-weight: 700; margin-bottom: 15px;">Persoane Fizice</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="bi bi-check-circle-fill" style="color: var(--app-primary);"></i> Impozit auto / locuință</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill" style="color: var(--app-primary);"></i> RCA / CASCO / ITP</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill" style="color: var(--app-primary);"></i> Rovinietă expirată</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill" style="color: var(--app-primary);"></i> Pașaport / Buletin</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill" style="color: var(--app-primary);"></i> Indexuri utilități</li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <h5 style="font-weight: 700; margin-bottom: 15px;">Persoane Juridice</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="bi bi-check-circle-fill" style="color: var(--app-primary);"></i> Declarația unică / ANAF</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill" style="color: var(--app-primary);"></i> Reînnoire domeniu web</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill" style="color: var(--app-primary);"></i> Emitere facturi lunare</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill" style="color: var(--app-primary);"></i> Deadline proiecte</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill" style="color: var(--app-primary);"></i> Documente contabilitate</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Gata de a Simplifica Viața?</h2>
+      <p style="font-size: 1.1rem; margin-bottom: 30px;">Înregistrează-te gratuit azi și nu mai uita niciodată o obligație importantă</p>
+      <a href="pages/reminders-login.html" class="btn btn-hero btn-hero-primary">Conectare / Înregistrare</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-simple">
+    <p>&copy; 2026 Reminder App. Toate drepturile rezervate. | <a href="#" style="color: var(--app-primary); text-decoration: none;">Politica Confidențialității</a></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+</body>
+</html>

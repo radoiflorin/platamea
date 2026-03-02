@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ro" data-theme="corporate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reminder App | Adauga Reminder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/app.css" rel="stylesheet">
+  <link href="../assets/css/themes/theme-corporate.css" rel="stylesheet">
+  <link href="../assets/css/themes/theme-dark.css" rel="stylesheet">
+</head>
+<body data-page="reminders-add" data-base="../" data-sidebar-title="Adauga Reminder" data-sidebar-body="Creează un nou reminder pentru a gestiona obligațiile tale." data-sidebar-badge-text="Pas 1/1" data-sidebar-badge-class="info" data-sidebar-badge-icon="bi-info-circle" data-topbar-title="Adauga Reminder" data-topbar-subtitle="Creează un nou reminder pentru a nu uita obligațiile tale" data-topbar-avatar="RA" data-footer-text="Copyright 2026 Reminder App. Toate drepturile rezervate.">
+  <div class="app-shell">
+    <aside class="sidebar">
+  <div class="sidebar-header">
+    <a class="brand" href="../index.html">
+      <div class="brand-mark"><i class="bi bi-bell"></i></div>
+      <div>
+        <div class="brand-title">Reminder App</div>
+        <div class="brand-subtitle">Gestionare Obligații</div>
+      </div>
+    </a>
+    <button class="btn btn-light btn-icon d-lg-none" data-sidebar-toggle type="button" aria-label="Deschide meniul">
+      <i class="bi bi-list"></i>
+    </button>
+  </div>
+  <nav class="sidebar-nav">
+    <a class="nav-link" data-page="reminders" href="../pages/reminders.html"><i class="bi bi-bell"></i>Reminder-uri</a>
+    <a class="nav-link active" data-page="reminders-add" href="../pages/reminders-add.html"><i class="bi bi-plus-circle"></i>Adauga Reminder</a>
+    <a class="nav-link" data-page="reminders-calendar" href="../pages/reminders-calendar.html"><i class="bi bi-calendar-event"></i>Calendar</a>
+    <a class="nav-link" data-page="reminders-reports" href="../pages/reminders-reports.html"><i class="bi bi-bar-chart"></i>Rapoarte</a>
+    <a class="nav-link" data-page="settings" href="../pages/settings.html"><i class="bi bi-gear"></i>Setari</a>
+    <a class="nav-link" data-page="login" href="../pages/login.html"><i class="bi bi-person"></i>Autentificare</a>
+  </nav>
+  <div class="sidebar-card">
+    <h6 data-sidebar-title>Adauga Reminder</h6>
+    <p class="mb-2" data-sidebar-body>Creează un nou reminder pentru a gestiona obligațiile tale.</p>
+    <div class="badge-soft info" data-sidebar-badge>
+      <i class="bi bi-info-circle" data-sidebar-badge-icon></i>
+      <span data-sidebar-badge-text>Pas 1/1</span>
+    </div>
+  </div>
+</aside>
+
+    <div class="app-main">
+      <header class="topbar">
+  <div class="topbar-row">
+    <div class="topbar-title">
+      <h1 data-topbar-title>Adauga Reminder</h1>
+      <span data-topbar-subtitle>Creează un nou reminder pentru a nu uita obligațiile tale</span>
+    </div>
+    <div class="topbar-user">
+      <select class="form-select form-select-sm" id="theme-select" aria-label="Schimba tema">
+        <option value="corporate">Corporate</option>
+        <option value="dark">Dark</option>
+      </select>
+      <a class="btn btn-light btn-sm lang-toggle" data-lang-toggle href="#" aria-label="Schimba in engleza">EN</a>
+      <div class="topbar-menu">
+        <button class="avatar" type="button" data-menu-toggle="user" aria-label="Meniu utilizator" data-topbar-avatar>RA</button>
+        <div class="topbar-dropdown" data-menu="user">
+          <div class="topbar-dropdown-header">
+            <div>
+              <strong>Utilizator</strong>
+              <div class="text-muted small">user@example.com</div>
+            </div>
+          </div>
+          <div class="topbar-dropdown-body">
+            <a class="topbar-link" href="../pages/settings.html"><i class="bi bi-gear"></i>Setari cont</a>
+          </div>
+          <div class="topbar-dropdown-footer">
+            <a class="btn btn-outline-danger w-100" href="../pages/login.html">Delogare</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <main class="content container-fluid">
+        <div class="row">
+          <div class="col-lg-8">
+            <div class="app-card p-4">
+              <form id="reminder-form">
+                <!-- Title -->
+                <div class="mb-4">
+                  <label for="reminder-title" class="form-label fw-600">Titlu Reminder <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control form-control-lg" id="reminder-title" placeholder="ex: Impozit Auto, RCA, Plată Factură" required>
+                  <small class="text-muted">Ce obligație trebuie să urmărești?</small>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-4">
+                  <label for="reminder-description" class="form-label fw-600">Descriere</label>
+                  <textarea class="form-control" id="reminder-description" rows="3" placeholder="Detaliază mai mult despre acest reminder..."></textarea>
+                  <small class="text-muted">Opțional: adaugă note importante</small>
+                </div>
+
+                <!-- Category -->
+                <div class="row mb-4">
+                  <div class="col-md-6">
+                    <label for="reminder-category" class="form-label fw-600">Categorie <span class="text-danger">*</span></label>
+                    <select class="form-select" id="reminder-category" required>
+                      <option value="">Selectează o categorie</option>
+                      <option value="taxes">Taxe & Impozite</option>
+                      <option value="insurance">Asigurări</option>
+                      <option value="banking">Banca & Credite</option>
+                      <option value="household">Casnic</option>
+                      <option value="health">Sănătate</option>
+                      <option value="freelance">Freelance</option>
+                      <option value="documents">Documente</option>
+                      <option value="custom">Personalizat</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="reminder-priority" class="form-label fw-600">Prioritate</label>
+                    <select class="form-select" id="reminder-priority">
+                      <option value="low">Joasă</option>
+                      <option value="medium" selected>Medie</option>
+                      <option value="high">Ridicată</option>
+                      <option value="urgent">Urgentă</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Date & Frequency -->
+                <div class="row mb-4">
+                  <div class="col-md-6">
+                    <label for="reminder-date" class="form-label fw-600">Data Scadenței <span class="text-danger">*</span></label>
+                    <input type="date" class="form-control" id="reminder-date" required>
+                    <small class="text-muted">Când trebuie completată obligația?</small>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="reminder-frequency" class="form-label fw-600">Frecvență <span class="text-danger">*</span></label>
+                    <select class="form-select" id="reminder-frequency" required>
+                      <option value="">Selectează frecvența</option>
+                      <option value="once">O dată</option>
+                      <option value="daily">Zilnic</option>
+                      <option value="weekly">Săptămânal</option>
+                      <option value="monthly">Lunar</option>
+                      <option value="quarterly">Trimestrial</option>
+                      <option value="yearly">Anual</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Notification -->
+                <div class="row mb-4">
+                  <div class="col-md-6">
+                    <label for="reminder-notification" class="form-label fw-600">Notificare Înainte De</label>
+                    <div class="input-group">
+                      <input type="number" class="form-control" id="reminder-notification" value="3" min="0" max="30">
+                      <select class="form-select" id="reminder-notification-unit">
+                        <option value="days" selected>Zile</option>
+                        <option value="hours">Ore</option>
+                        <option value="minutes">Minute</option>
+                      </select>
+                    </div>
+                    <small class="text-muted">Când doriți să primiti notificarea?</small>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-600">Canal de Notificare</label>
+                    <div class="d-flex gap-3">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="notify-email" checked>
+                        <label class="form-check-label" for="notify-email">
+                          <i class="bi bi-envelope"></i> Email
+                        </label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="notify-push" checked>
+                        <label class="form-check-label" for="notify-push">
+                          <i class="bi bi-bell"></i> Push
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Status -->
+                <div class="mb-4">
+                  <label class="form-label fw-600">Status</label>
+                  <div class="d-flex gap-3">
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="reminder-status" id="status-active" value="active" checked>
+                      <label class="form-check-label" for="status-active">
+                        Activ
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="reminder-status" id="status-inactive" value="inactive">
+                      <label class="form-check-label" for="status-inactive">
+                        Inactiv
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Amount (optional) -->
+                <div class="row mb-4">
+                  <div class="col-md-6">
+                    <label for="reminder-amount" class="form-label fw-600">Valoare (Opțional)</label>
+                    <div class="input-group">
+                      <input type="number" class="form-control" id="reminder-amount" placeholder="0" step="0.01" min="0">
+                      <span class="input-group-text">RON</span>
+                    </div>
+                    <small class="text-muted">Suma asociată acestui reminder (dacă e cazul)</small>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="reminder-tags" class="form-label fw-600">Etichete (Opțional)</label>
+                    <input type="text" class="form-control" id="reminder-tags" placeholder="ex: urgent, important, auto">
+                    <small class="text-muted">Separă cu virgulă</small>
+                  </div>
+                </div>
+
+                <!-- Attachments -->
+                <div class="mb-4">
+                  <label class="form-label fw-600">Fișiere Ataşate (Opțional)</label>
+                  <div class="border-2 border-dashed rounded p-3" style="cursor: pointer;" id="file-drop-zone">
+                    <input type="file" id="reminder-attachments" multiple style="display: none;" accept=".pdf,.doc,.docx,.jpg,.png,.xlsx">
+                    <div class="text-center">
+                      <i class="bi bi-cloud-arrow-up" style="font-size: 2rem; color: var(--app-muted);"></i>
+                      <p class="mb-0 mt-2">
+                        <strong>Trage fișiere aici sau <span style="color: var(--app-primary); cursor: pointer;">Apasă să selectezi</span></strong>
+                      </p>
+                      <small class="text-muted">PDF, DOC, DOCX, JPG, PNG, XLSX</small>
+                    </div>
+                  </div>
+                  <div id="file-list" class="mt-3"></div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="d-flex gap-2 mt-5">
+                  <button type="submit" class="btn btn-primary btn-lg flex-grow-1">
+                    <i class="bi bi-check-lg"></i> Salvează Reminder
+                  </button>
+                  <a href="reminders.html" class="btn btn-outline-secondary btn-lg">
+                    <i class="bi bi-x-lg"></i> Anulează
+                  </a>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Quick Templates -->
+          <div class="col-lg-4">
+            <div class="app-card p-4 mb-4">
+              <h5 class="fw-700 mb-3">Șabloane Rapide</h5>
+              <p class="text-muted small mb-3">Alege un șablon pentru a popula rapid formularul</p>
+
+              <button class="btn btn-outline-secondary w-100 mb-2 text-start" type="button" onclick="loadTemplate('taxes')">
+                <i class="bi bi-receipt"></i> Impozit Auto/Locuință
+              </button>
+              <button class="btn btn-outline-secondary w-100 mb-2 text-start" type="button" onclick="loadTemplate('insurance')">
+                <i class="bi bi-shield-check"></i> Asigurare RCA
+              </button>
+              <button class="btn btn-outline-secondary w-100 mb-2 text-start" type="button" onclick="loadTemplate('electricity')">
+                <i class="bi bi-lightning-fill"></i> Índici Utilități
+              </button>
+              <button class="btn btn-outline-secondary w-100 mb-2 text-start" type="button" onclick="loadTemplate('freelance')">
+                <i class="bi bi-briefcase"></i> Factură Lunară
+              </button>
+              <button class="btn btn-outline-secondary w-100 mb-2 text-start" type="button" onclick="loadTemplate('health')">
+                <i class="bi bi-heart-pulse"></i> Control Medical
+              </button>
+              <button class="btn btn-outline-secondary w-100 text-start" type="button" onclick="loadTemplate('documents')">
+                <i class="bi bi-file-earmark"></i> Reînnoire Document
+              </button>
+            </div>
+
+            <div class="app-card p-4">
+              <h5 class="fw-700 mb-3">Ajutor</h5>
+              <ul class="list-unstyled">
+                <li class="mb-2"><strong>Titlu:</strong> Descriere scurtă și clară a obligației</li>
+                <li class="mb-2"><strong>Categorie:</strong> Ajută la organizare și filtrare</li>
+                <li class="mb-2"><strong>Frecvență:</strong> Reminder-ul se va repeta automat</li>
+                <li class="mb-2"><strong>Notificare:</strong> Alegi când și cum vrei să fii alertat</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="app-footer" data-footer-text>Copyright 2026 Reminder App. Toate drepturile rezervate.</footer>
+
+    </div>
+  </div>
+  <div class="sidebar-overlay"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    // File upload handling
+    const fileDropZone = document.getElementById('file-drop-zone');
+    const fileInput = document.getElementById('reminder-attachments');
+    const fileList = document.getElementById('file-list');
+
+    fileDropZone.addEventListener('click', () => fileInput.click());
+
+    fileDropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      fileDropZone.style.background = 'var(--app-primary)';
+      fileDropZone.style.color = 'white';
+    });
+
+    fileDropZone.addEventListener('dragleave', () => {
+      fileDropZone.style.background = '';
+      fileDropZone.style.color = '';
+    });
+
+    fileDropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      fileDropZone.style.background = '';
+      fileInput.files = e.dataTransfer.files;
+      updateFileList();
+    });
+
+    fileInput.addEventListener('change', updateFileList);
+
+    function updateFileList() {
+      fileList.innerHTML = '';
+      Array.from(fileInput.files).forEach((file, index) => {
+        const fileItem = document.createElement('div');
+        fileItem.className = 'mb-2 p-2 bg-light rounded d-flex justify-content-between align-items-center';
+        fileItem.innerHTML = `
+          <div>
+            <i class="bi bi-file"></i>
+            <span>${file.name}</span>
+            <small class="text-muted d-block">${(file.size / 1024).toFixed(2)} KB</small>
+          </div>
+          <button type="button" class="btn btn-sm btn-link text-danger" onclick="removeFile(${index})">
+            <i class="bi bi-x"></i>
+          </button>
+        `;
+        fileList.appendChild(fileItem);
+      });
+    }
+
+    function removeFile(index) {
+      const dt = new DataTransfer();
+      const files = fileInput.files;
+      for (let i = 0; i < files.length; i++) {
+        if (i !== index) dt.items.add(files[i]);
+      }
+      fileInput.files = dt.files;
+      updateFileList();
+    }
+
+    // Template loader
+    const templates = {
+      taxes: {
+        title: 'Impozit Auto',
+        category: 'taxes',
+        frequency: 'yearly',
+        notification: 30,
+        description: 'Plată impozit pe autovehicul'
+      },
+      insurance: {
+        title: 'Asigurare RCA',
+        category: 'insurance',
+        frequency: 'yearly',
+        notification: 7,
+        description: 'Reînnoire asigurare RCA'
+      },
+      electricity: {
+        title: 'Citire Index Electricitate',
+        category: 'household',
+        frequency: 'monthly',
+        notification: 1,
+        description: 'Transmitere index contor'
+      },
+      freelance: {
+        title: 'Emitere Factură Lunară',
+        category: 'freelance',
+        frequency: 'monthly',
+        notification: 3,
+        description: 'Emitere și transmitere factură'
+      },
+      health: {
+        title: 'Control Medical',
+        category: 'health',
+        frequency: 'yearly',
+        notification: 7,
+        description: 'Control periodic de sănătate'
+      },
+      documents: {
+        title: 'Reînnoire Document',
+        category: 'documents',
+        frequency: 'yearly',
+        notification: 30,
+        description: 'Reînnoire document de identificare'
+      }
+    };
+
+    function loadTemplate(templateName) {
+      const template = templates[templateName];
+      document.getElementById('reminder-title').value = template.title;
+      document.getElementById('reminder-description').value = template.description;
+      document.getElementById('reminder-category').value = template.category;
+      document.getElementById('reminder-frequency').value = template.frequency;
+      document.getElementById('reminder-notification').value = template.notification;
+    }
+
+    // Form submission
+    document.getElementById('reminder-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Reminder salvat! (Placeholder - integrare backend necesară)');
+      // Here would come the AJAX request to the backend
+    });
+  </script>
+</body>
+</html>
